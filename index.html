@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do You Love Me?</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+
+    .container {
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .buttons {
+      position: relative; /* ✅ THIS FIXES IT */
+      align-items: center;
+      margin-left: -80px;
+      height: 200px;
+    }
+
+    button {
+      padding: 14px 24px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+      margin-right: 10px;
+      text-align: center;
+    }
+
+    #noBtn {
+      background-color: #ff4d4d;
+      color: white;
+      position: absolute;
+    }
+
+    @media (max-width: 480px) {
+      .buttons {
+        height: 250px;
+      }
+
+      button {
+        font-size: 1rem;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 id="questionText">Do you love me? 💕</h1>
+    <div class="gif">
+      <img id="gif" src="wondercat.gif" alt="gif" style="width: 150px; height: auto;">
+
+    </div>
+    <div class="buttons" id="buttonArea">
+      <button id="yesBtn" onclick="sayYes()">Yes</button>
+      <button id="noBtn" onclick="moveNo()">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const area = document.getElementById("buttonArea");
+    const questionText = document.getElementById("questionText");
+
+    function moveNo() {
+      const areaRect = area.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = areaRect.width - btnRect.width;
+      const maxY = areaRect.height - btnRect.height;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    function sayYes() {
+  questionText.textContent = "Ikaw ha love mo na ulit ako :>";
+  document.getElementById("gif").src = "catlove.gif";
+
+  yesBtn.textContent = "          Click Here          ";
+
+  noBtn.style.display = "none";
+
+  // ✅ Center the remaining button
+  area.style.display = "flex";
+  area.style.justifyContent = "center";
+  area.style.alignItems = "center";
+  area.style.marginLeft = "0";
+
+  yesBtn.style.marginRight = "0";
+   yesBtn.onclick = function() {
+    window.location.href = "https://www.instagram.com/jo_ncarlos/"; 
+  };
+}
+  </script>
+</body>
+</html>
